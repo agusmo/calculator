@@ -42,11 +42,8 @@
 }
 
 .themeIcon {
-  inline-size: 1rem;
-  aspect-ratio: 1;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
 }
 
 .display {

@@ -8,6 +8,35 @@
     />
     <meta name="description" content="A calculator for everyday arithmetic." />
     <title>Calculator</title>
+    <script id="theme-bootstrap">
+      (() => {
+        let saved = null;
+        try {
+          saved = window.localStorage.getItem("calculator.theme");
+        } catch {
+          // A blocked storage read falls back to the system theme.
+        }
+        const systemTheme = () =>
+          window.matchMedia?.("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : systemTheme();
+      })();
+    </script>
+    <style>
+      :root {
+        --canvas-dark: #0b0e16;
+        --canvas-light: #e9eef7;
+        background: var(--canvas-dark);
+        color-scheme: dark;
+      }
+
+      :root[data-theme="light"] {
+        background: var(--canvas-light);
+        color-scheme: light;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

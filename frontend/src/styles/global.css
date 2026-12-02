@@ -6,20 +6,11 @@
     "Segoe UI",
     sans-serif;
   font-synthesis: none;
-  color-scheme: dark;
-  --canvas-dark: #0b0e16;
-  --canvas-light: #e9eef7;
   --target: max(44px, 2.75rem);
   --radius-key: 0.8rem;
   --radius-display: 1.05rem;
   --radius-frame: 1.5rem;
   --interaction: 140ms ease;
-  background: var(--canvas-dark);
-}
-
-:root:has(main[data-theme="light"]) {
-  color-scheme: light;
-  background: var(--canvas-light);
 }
 
 *,
