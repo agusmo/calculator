@@ -1,0 +1,75 @@
+.page {
+  --background: var(--canvas-dark);
+  --frame: #171c28;
+  --frame-edge: #30394a;
+  --frame-shadow: 0 18px 44px #05070eb0, inset 0 1px 0 #ffffff0b;
+  --display: #10141e;
+  --display-edge: #252d3d;
+  --display-shadow: inset 0 2px 6px #080b13a8;
+  --key: #242b3a;
+  --key-hover: #30394c;
+  --key-edge: #364055;
+  --key-secondary: #202738;
+  --key-shadow: inset 0 1px 0 #ffffff0a, 0 2px 2px #0b1019a0;
+  --operator: #24385e;
+  --operator-hover: #2c4471;
+  --operator-edge: #3a5584;
+  --operator-text: #d6e7ff;
+  --active: #3153aa;
+  --active-text: #fff;
+  --primary: #3155e7;
+  --primary-hover: #3a60eb;
+  --primary-edge: #5779fb;
+  --primary-text: #fff;
+  --text: #f1f4fa;
+  --muted: #aab7cd;
+  --focus: #87b9ff;
+  --error: #ffb5b9;
+
+  display: flex;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding-block: max(0.75rem, env(safe-area-inset-top, 0px))
+    max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-inline: max(0.75rem, env(safe-area-inset-left, 0px))
+    max(0.75rem, env(safe-area-inset-right, 0px));
+  background: var(--background);
+  color: var(--text);
+}
+
+.page[data-theme="light"] {
+  color-scheme: light;
+  --background: var(--canvas-light);
+  --frame: #f8faff;
+  --frame-edge: #c4cfe0;
+  --frame-shadow: 0 18px 44px #293d6026, inset 0 1px 0 #ffffff;
+  --display: #edf2fa;
+  --display-edge: #cbd6e7;
+  --display-shadow: inset 0 2px 6px #3e55741c;
+  --key: #f3f6fc;
+  --key-hover: #e5edf9;
+  --key-edge: #c7d3e7;
+  --key-secondary: #eaf0fa;
+  --key-shadow: inset 0 1px 0 #ffffff, 0 2px 2px #283c631a;
+  --operator: #dee9fc;
+  --operator-hover: #d1e0f9;
+  --operator-edge: #b7cbec;
+  --operator-text: #214486;
+  --active: #264ab5;
+  --primary: #284bd4;
+  --primary-hover: #2242be;
+  --primary-edge: #2343bd;
+  --text: #17243a;
+  --muted: #485c7c;
+  --focus: #1848bd;
+  --error: #9b2335;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-block: max(2rem, env(safe-area-inset-top, 0px))
+      max(2rem, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(2rem, env(safe-area-inset-left, 0px))
+      max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
