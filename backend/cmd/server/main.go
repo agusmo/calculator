@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -19,9 +20,10 @@ func main() {
 	if address == "" {
 		address = ":8080"
 	}
+	api := handler.New(calculator.Calculate, os.Getenv("CORS_ALLOWED_ORIGIN"))
 	server := &http.Server{
 		Addr:              address,
-		Handler:           handler.New(calculator.Calculate, os.Getenv("CORS_ALLOWED_ORIGIN")),
+		Handler:           withFrontend(api, os.Getenv("FRONTEND_DIR")),
 		ReadHeaderTimeout: 3 * time.Second,
 		ReadTimeout:       5 * time.Second,
 		WriteTimeout:      5 * time.Second,
@@ -48,4 +50,18 @@ func main() {
 			log.Fatal(err)
 		}
 	}
+}
+
+func withFrontend(api http.Handler, directory string) http.Handler {
+	if directory == "" {
+		return api
+	}
+	files := http.FileServer(http.Dir(directory))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/health" || r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/") {
+			api.ServeHTTP(w, r)
+			return
+		}
+		files.ServeHTTP(w, r)
+	})
 }
