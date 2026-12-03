@@ -2,6 +2,13 @@
 
 A mobile-first React calculator backed by a stateless Go REST service. It supports addition, subtraction, multiplication, division, exponentiation, square root, and percentage.
 
+## Screenshots
+
+| View | Dark theme | Light theme |
+| --- | --- | --- |
+| Desktop, 1440 × 900 | ![Calculator in dark mode at desktop size](docs/screenshots/desktop-dark.jpg) | ![Calculator in light mode at desktop size](docs/screenshots/desktop-light.jpg) |
+| Mobile, 390 × 844 | <img src="docs/screenshots/mobile-dark.jpg" alt="Calculator in dark mode at mobile size" width="195"> | <img src="docs/screenshots/mobile-light.jpg" alt="Calculator in light mode at mobile size" width="195"> |
+
 ## Run locally
 
 Use Go 1.26 or later and Node.js 24 LTS with npm.
@@ -63,7 +70,8 @@ The first calculation returns `200` and `{"result":5}`. Dividing by zero returns
 
 - **Go service.** The calculator domain owns arithmetic and mathematical validation. The HTTP adapter validates the request shape, calls the domain, and maps outcomes to JSON. The entry point configures the server, timeouts, and graceful shutdown. Each request contains its entire calculation, so all processing takes place in memory. Go's standard library covers the HTTP, JSON, and testing needs.
 - **React frontend.** Redux Toolkit makes keypad transitions explicit and testable. RTK Query owns HTTP requests and request status, with one active calculation at a time. Clearing aborts the active request and prevents late responses from updating the display. A local reducer could also handle the keypad state at this scale. The browser composes operands and sends them to the API for arithmetic.
-- **Mobile UI.** CSS Modules scope the component styles and share theme tokens. The base grid starts at 320px, with a two-column layout on wider landscape viewports and page scrolling on shorter screens. The layout uses safe-area insets and dynamic viewport units. The header toggle switches between dark and light. CSS provides focus, pressed-state, and reduced-motion feedback.
+- **Mobile UI.** CSS Modules scope the component styles and share theme tokens. The base grid starts at 320px, with a two-column layout on wider landscape viewports and page scrolling on shorter screens. The layout uses safe-area insets and dynamic viewport units. CSS provides focus, pressed-state, and reduced-motion feedback.
+- **Theme preference.** The header button switches between dark and light. A script in the document head applies the saved preference or the system color scheme before React renders. Redux initializes from that choice and saves later changes to `localStorage` through listener middleware. When storage is unavailable, the selected theme applies for the current page.
 - **Calculator behavior.** Selecting another operator evaluates a complete pending calculation immediately, so `2 + 3 × 4 = 20`. A second operator replaces the first if the right operand is empty. A unary key applies to the entered operand, including a right operand, and waits for input if the right operand is still empty. Equals with an incomplete operation, or after a result, leaves the display as is. Percentage is unary and divides by 100, so `25% = 0.25`.
 - **Precision.** The service uses IEEE 754 `float64`. Decimal fractions may round in binary floating point, which is suitable for general calculator use but unsuitable for exact monetary calculations. The UI displays up to 12 significant digits and retains the raw API result for the next calculation. Typed entries are limited to 16 digits. The service rejects undefined real powers, including `0^0`, and non-finite results.
 
@@ -110,18 +118,22 @@ npm run build
 ```sh
 # Backend, from the repository root
 cd backend
+test -z "$(gofmt -l .)"
 go vet ./...
+go test ./...
 go test -race ./...
 go test -coverpkg=./... -coverprofile=coverage.out ./...
 go tool cover -func=coverage.out
+go build ./cmd/server
 ```
 
 | Area | Local results |
 | --- | --- |
-| Frontend | 13 tests passed. Coverage was 96.83% of statements, 90% of branches, 100% of functions, and 98.60% of lines. Strict TypeScript and the Vite production build passed. |
-| Backend | All three packages passed the race-enabled test run and Go vet. The module reached 85.5% statement coverage, including 100% of the arithmetic evaluator. The standalone binary was built and exercised over HTTP. |
+| Clean install | A fresh checkout using Node.js 24.23.0, npm 11.21.3, and Go 1.26.11 passed `npm ci` and ran both README startup commands. The browser reached the Go API through Vite's development proxy. |
+| Frontend | 19 tests passed, including six theme cases. Prettier, ESLint, strict TypeScript, and the Vite production build passed. Statement coverage was 97.09%. |
+| Backend | All three packages passed standard and race-enabled testing. Go formatting, vet, and the standalone production build passed. Statement coverage was 85.5%. |
 | Browser layout | Both themes were checked at 320×568, 375×667, 390×844, 768×1024, 1440×900, 568×320, 844×390, and 320×240. The 320×240 view used vertical scrolling. All views had 44 × 44px minimum targets and zero horizontal overflow. |
-| Browser API | All seven operations passed through the Vite proxy. A production calculation also passed from a separate static origin using CORS and from the combined Go server. |
+| Browser behavior | All seven operations passed through the Vite proxy. Both theme choices survived reload, and switching themes preserved the result. Screenshots used desktop and mobile browser viewports. |
 | Docker | Both targets built and served health and calculation requests as a non-root user. The combined image also served the production frontend, and both returned JSON for unknown API routes. |
 
-The frontend HTML coverage report is generated at `frontend/coverage/index.html`. The assessment prompt log is in [`PROMPTS.md`](PROMPTS.md).
+See the [coverage report](docs/coverage.md) for detailed results and the [prompt log](PROMPTS.md) for the assessment instructions.

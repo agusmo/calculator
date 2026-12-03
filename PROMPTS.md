@@ -1316,3 +1316,26 @@ Do not introduce API gateways, service discovery, message brokers, Kubernetes, d
 Document the architectural boundaries, independent execution, and deployment trade-offs in the README.
 
 Follow the previously established feature-branch and atomic commit workflow.
+
+## Final review prompt
+
+Perform a final, focused review before submission.
+
+The core application is already implemented. Do not rewrite working functionality or introduce additional features beyond the following corrections.
+
+1. Implement the previously requested persistent light/dark theme preference. App.tsx currently uses local useState(false), so the preference is lost on refresh.
+2. Add a small, typed theme slice using Redux Toolkit, persist the preference in localStorage outside reducers, restore it on initialization, and use prefers-color-scheme when no valid preference has been saved. Handle unavailable storage gracefully and prevent an incorrect initial theme flash.
+3. Ensure switching themes does not reset calculator state.
+4. Add meaningful tests covering theme persistence, initialization, invalid stored values, and state preservation.
+5. Replace the current half-circle theme indicator with subtle, accessible sun and moon icons if this improves clarity. Preserve the existing visual design.
+6. Capture actual screenshots of the running application in both themes, including desktop and mobile views. Add them to the README without excessive decoration.
+7. Re-run frontend and backend tests, linting, formatting, coverage, and production builds. Update the README with actual results.
+8. Verify that PROMPTS.md includes the actual instructions used during development, including the theme persistence and mobile-first requirements.
+9. Generate a concise coverage report or provide CI coverage artifacts for both layers.
+10. Perform a final clean-install verification using the README instructions.
+
+Use a dedicated local feature branch for the theme correction and concise, atomic commits.
+
+Do not rewrite Git history, refactor unrelated code, add unnecessary dependencies, or modify the existing backend architecture.
+
+Report actual verification results and any remaining limitations. Do not push without my approval.
