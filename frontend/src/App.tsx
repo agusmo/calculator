@@ -1,15 +1,17 @@
-import { useState } from "react";
+import { useAppDispatch, useAppSelector } from "./app/store";
 import { Calculator } from "./features/calculator/components/Calculator";
+import { themeToggled } from "./features/theme/themeSlice";
 import styles from "./styles/App.module.css";
 
 export default function App() {
-  const [light, setLight] = useState(false);
+  const theme = useAppSelector((state) => state.theme.mode);
+  const dispatch = useAppDispatch();
 
   return (
-    <main className={styles.page} data-theme={light ? "light" : "dark"}>
+    <main className={styles.page} data-theme={theme}>
       <Calculator
-        light={light}
-        onThemeChange={() => setLight((current) => !current)}
+        light={theme === "light"}
+        onThemeChange={() => dispatch(themeToggled())}
       />
     </main>
   );
